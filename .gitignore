@@ -1,0 +1,33 @@
+# Dependencies (each app installs its own)
+node_modules/
+
+# Next.js build output
+.next/
+out/
+build/
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment variables (keep secrets out of git; commit a .env.example instead)
+.env*
+!.env.example
+
+# Logs and debug files
+*.log
+.vercel
+
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Agent
+AGENTS.md
+
+ref-repo.txt
