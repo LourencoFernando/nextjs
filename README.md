@@ -59,6 +59,8 @@ concept notes, and study questions.
 1. [App Router fundamentals](app-router-fundamentals/README.md): file-based
    routes, the root layout, metadata, `<Link>`, shared components, and dynamic
    segments.
+2. [Onwards Foodies](projects/onwards-foodies/README.md): a practice app for a
+   community that shares meals and recipes. Just started.
 
 ## Type-checking and running
 
