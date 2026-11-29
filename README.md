@@ -56,7 +56,9 @@ so links and shell commands need no escaping or quotes.
 Follow the folders in this order. Each one has a README with a reading order,
 concept notes, and study questions.
 
-_No topics yet._
+1. [App Router fundamentals](app-router-fundamentals/README.md): file-based
+   routes, the root layout, metadata, `<Link>`, shared components, and dynamic
+   segments.
 
 ## Type-checking and running
 
