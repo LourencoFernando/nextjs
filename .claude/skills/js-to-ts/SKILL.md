@@ -1,6 +1,6 @@
 ---
 name: js-to-ts
-description: Port JavaScript React or Next.js code to typed TypeScript in one of this repo's apps. Use when the user shares `.js`/`.jsx` code to write in TypeScript, or asks to type or port a JavaScript file.
+description: Port JavaScript React or Next.js code to typed TypeScript in one of this repo's apps. Use when the user shares `.js`/`.jsx` code to write in TypeScript, or asks to type or port a JavaScript file or app, including `.tsx` files that still hold untyped JavaScript.
 argument-hint: "[code or file path] [target app or file]"
 ---
 
@@ -13,7 +13,12 @@ Source and target: $ARGUMENTS
    and file. Read the app's `package.json` and `tsconfig.json` for the installed
    `next`, `react`, and `typescript` versions and the import alias. Infer the
    target from Git status and the folder layout; ask only when two apps fit
-   equally. Done when the source, target path, and versions are known.
+   equally. When the source is a whole app or folder, read every source file,
+   including `.ts` and `.tsx` files: the user often creates a `.tsx` file and
+   writes plain JavaScript in it. Judge each file by its contents, not its
+   extension; a passing `tsc` doesn't prove it, since untyped code with no
+   parameters still compiles. Done when the source, target path, and versions
+   are known, and every file holding untyped code is on the list to port.
 
 2. **Align versions.** Check every Next.js and React API in the source against
    the installed versions, and rewrite each outdated one to its current form.
