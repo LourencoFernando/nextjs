@@ -60,7 +60,8 @@ concept notes, and study questions.
    routes, the root layout, metadata, `<Link>`, shared components, and dynamic
    segments.
 2. [Onwards Foodies](projects/onwards-foodies/README.md): a practice app for a
-   community that shares meals and recipes. Just started.
+   community that shares meals and recipes, with SQLite, streaming, and small
+   Client Components. In progress.
 
 ## Type-checking and running
 
