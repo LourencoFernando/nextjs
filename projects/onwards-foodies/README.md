@@ -3,10 +3,12 @@
 A practice app for a community that shares meals and recipes.
 
 **Status:** in progress. The home and community pages are built, and `/meals`
-lists meals from a local SQLite database. The meal details and share pages are
-still placeholders.
+lists meals from a local SQLite database. Each meal has a details page, and the
+share form saves new meals. See [Known limitations](#known-limitations) for what
+is left to fix.
 
-It uses **Next.js 16**, **React 19**, and **better-sqlite3**.
+It uses **Next.js 16**, **React 19**, **better-sqlite3**, **slugify**, and
+**xss**.
 
 ## Reading order
 
@@ -25,8 +27,9 @@ decisions.
 5. [`app/community/page.tsx`](app/community/page.tsx): a static page with
    imported images.
 6. [`types/meal.ts`](types/meal.ts) and [`initdb.ts`](initdb.ts): the shared
-   `Meal` type, and the script that creates the table and sample meals.
-7. **★** [`lib/meals.ts`](lib/meals.ts): a typed database query.
+   meal types, and the script that creates the table and sample meals.
+7. **★** [`lib/meals.ts`](lib/meals.ts): typed database queries, and saving a
+   meal with its image.
 8. **★** [`app/meals/page.tsx`](app/meals/page.tsx): loading meals on the server
    inside `<Suspense>`.
 9. [`components/meals/meals-grid.tsx`](components/meals/meals-grid.tsx) and
@@ -34,9 +37,16 @@ decisions.
    list and its cards.
 10. [`app/meals/loading-out.tsx`](app/meals/loading-out.tsx): the earlier
     `loading.tsx` version, turned off by its name.
-11. [`app/meals/share/page.tsx`](app/meals/share/page.tsx) and
-    [`app/meals/[mealSlug]/page.tsx`](app/meals/%5BmealSlug%5D/page.tsx):
-    placeholders for a fixed route and a dynamic one.
+11. **★** [`app/meals/[mealSlug]/page.tsx`](app/meals/%5BmealSlug%5D/page.tsx):
+    a dynamic route that loads one meal by its slug.
+12. [`app/meals/error.tsx`](app/meals/error.tsx),
+    [`app/meals/not-found.tsx`](app/meals/not-found.tsx), and
+    [`app/not-found.tsx`](app/not-found.tsx): error and 404 pages.
+13. [`app/meals/share/page.tsx`](app/meals/share/page.tsx) and
+    [`components/meals/image-picker.tsx`](components/meals/image-picker.tsx): the
+    share form, and a file input with a preview.
+14. **★** [`lib/actions.ts`](lib/actions.ts): the Server Action that checks and
+    saves the form.
 
 ## Study notes
 
@@ -54,16 +64,23 @@ decisions.
   the details page. A meal can't use `share` as its slug.
 - `params` and `searchParams` are Promises in Next.js 16, so Server Components
   must `await` them.
+- Next.js uses the closest `not-found.tsx`, so a missing meal shows "Meal not
+  found" and other unknown URLs show the general page.
+- `error.tsx` must be a Client Component, because React error boundaries run in
+  the browser.
 
 ### Data and types
 
-- `Meal` describes a full table row. `initdb.ts` uses `Omit<Meal, "id">` because
-  SQLite creates the ID, and `MealItem` uses `Pick` to ask only for the fields
-  it displays.
+- `Meal` describes a full table row. `NewMeal` omits the ID, because SQLite
+  creates it, and `MealItem` uses `Pick` to ask only for the fields it displays.
+- `MealInput` is what the share form sends: it has no slug yet, and its image is
+  a `File`. `saveMeal()` turns it into a `NewMeal`, which stores an image path.
 - TypeScript doesn't check the SQL or the rows it returns, so update `Meal` and
   the table in `initdb.ts` together.
 - Use placeholders such as `?` or `@slug` for values in SQL. Building the query
   from user input allows SQL injection.
+- The details page inserts instructions as HTML to show line breaks, so
+  `saveMeal()` cleans them with `xss` first.
 
 ### Images and styles
 
@@ -88,6 +105,18 @@ decisions.
 - The `create-next-app` 16.4.6 template turns on `cacheComponents` and
   `partialPrefetching`. They are off here to keep the starter's configuration.
 
+### Known limitations
+
+- An uploaded image can replace an existing one. The file is saved before SQLite
+  checks for a duplicate slug, so a meal titled "Burger" with a `.jpg` image
+  replaces `burger.jpg`.
+- A repeated title fails with an error, because slugs must be unique.
+- The server doesn't check the file type, so any file can be uploaded.
+- `saveMeal()` can't report a failed image write to the form, because the error
+  is thrown inside a callback.
+- `/meals` is built once, so production doesn't list new meals until the next
+  build. Calling `revalidatePath("/meals")` after saving would fix this.
+
 ## Study questions
 
 1. Why does `NavLink` need `"use client"` when `MainHeader` doesn't?
@@ -101,6 +130,8 @@ decisions.
 7. Which images should be imported from `assets/`, and which should be served
    from `public/`? Why?
 8. What would need to change to run this app on a serverless host?
+9. Why does `shareMeal()` check the fields when the inputs are already
+   `required`?
 
 ## Running the app
 

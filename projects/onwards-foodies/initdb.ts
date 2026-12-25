@@ -1,11 +1,8 @@
 import sql from "better-sqlite3";
 
-import type { Meal } from "@/types/meal";
+import type { NewMeal } from "@/types/meal";
 
 const db = sql("meals.db");
-
-// SQLite generates the id, so new meals don't have one yet.
-type NewMeal = Omit<Meal, "id">;
 
 const dummyMeals: NewMeal[] = [
   {
