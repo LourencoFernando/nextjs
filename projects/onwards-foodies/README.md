@@ -44,7 +44,8 @@ decisions.
     [`app/not-found.tsx`](app/not-found.tsx): error and 404 pages.
 13. [`app/meals/share/page.tsx`](app/meals/share/page.tsx) and
     [`components/meals/image-picker.tsx`](components/meals/image-picker.tsx): the
-    share form, and a file input with a preview.
+    share form, which shows the action's result with `useActionState`, and a file
+    input with a preview.
 14. **★** [`lib/actions.ts`](lib/actions.ts): the Server Action that checks and
     saves the form.
 
@@ -111,11 +112,13 @@ decisions.
   checks for a duplicate slug, so a meal titled "Burger" with a `.jpg` image
   replaces `burger.jpg`.
 - A repeated title fails with an error, because slugs must be unique.
-- The server doesn't check the file type, so any file can be uploaded.
+- `shareMeal()` checks an image's type and extension, but not its contents, so a
+  renamed file can still be uploaded.
+- After invalid input, the form shows a message but loses what the user typed,
+  because React resets a form when its action finishes. The image preview stays,
+  even though the file input is empty.
 - `saveMeal()` can't report a failed image write to the form, because the error
   is thrown inside a callback.
-- `/meals` is built once, so production doesn't list new meals until the next
-  build. Calling `revalidatePath("/meals")` after saving would fix this.
 
 ## Study questions
 

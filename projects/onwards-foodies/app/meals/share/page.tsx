@@ -1,10 +1,19 @@
+// useActionState needs a Client Component. shareMeal still runs on the server:
+// the browser only receives a reference to call it.
+"use client";
+
+import { useActionState } from "react";
+
 import ImagePicker from "@/components/meals/image-picker";
+import MealsFormSubmit from "@/components/meals/meals-form-submit";
 import { shareMeal } from "@/lib/actions";
 import classes from "./page.module.css";
 
-// The browser handles the inputs and the `required` checks, so the form can stay
-// a Server Component. Only ImagePicker needs client code.
 export default function ShareMealPage() {
+  // state's type comes from shareMeal. formAction wraps it and updates state with
+  // whatever it returns.
+  const [state, formAction] = useActionState(shareMeal, { message: null });
+
   return (
     <>
       <header className={classes.header}>
@@ -14,7 +23,7 @@ export default function ShareMealPage() {
         <p>Or any other meal you feel needs sharing!</p>
       </header>
       <main className={classes.main}>
-        <form className={classes.form} action={shareMeal}>
+        <form className={classes.form} action={formAction}>
           <div className={classes.row}>
             <p>
               <label htmlFor="name">Your name</label>
@@ -43,8 +52,9 @@ export default function ShareMealPage() {
             ></textarea>
           </p>
           <ImagePicker label="Your image" name="image" />
+          {state.message && <p>{state.message}</p>}
           <p className={classes.actions}>
-            <button type="submit">Share Meal</button>
+            <MealsFormSubmit />
           </p>
         </form>
       </main>
