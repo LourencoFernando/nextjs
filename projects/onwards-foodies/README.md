@@ -2,10 +2,10 @@
 
 A practice app for a community that shares meals and recipes.
 
-**Status:** in progress. The home and community pages are built, and `/meals`
-lists meals from a local SQLite database. Each meal has a details page, and the
-share form saves new meals. See [Known limitations](#known-limitations) for what
-is left to fix.
+**Status:** complete as a practice project. `/meals` lists meals from a local
+SQLite database, each meal has a details page with its own metadata, and the
+share form checks and saves new meals. See
+[Known limitations](#known-limitations) for what a real app would need to fix.
 
 It uses **Next.js 16**, **React 19**, **better-sqlite3**, **slugify**, and
 **xss**.

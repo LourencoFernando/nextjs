@@ -7,8 +7,8 @@ behind them.
 The goal is to explain how the framework works, why a design makes sense, and
 which tradeoffs it introduces, and then put that understanding into practice.
 
-**Status:** just started. Topics and projects are added as the learning
-progresses.
+**Status:** ongoing. The first topic and the first practice project are done, and
+more are added as the learning progresses.
 
 ## Learning focus
 
@@ -60,8 +60,8 @@ concept notes, and study questions.
    routes, the root layout, metadata, `<Link>`, shared components, and dynamic
    segments.
 2. [Onwards Foodies](projects/onwards-foodies/README.md): a practice app for a
-   community that shares meals and recipes, with SQLite, streaming, and small
-   Client Components. In progress.
+   community that shares meals and recipes, with SQLite, streaming, Server
+   Actions and forms, error pages, and static and dynamic metadata.
 
 ## Type-checking and running
 
