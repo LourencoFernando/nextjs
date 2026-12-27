@@ -116,8 +116,10 @@ decisions.
   check SQLite's releases too.
 - `next lint` no longer exists, so `npm run lint` runs ESLint directly, using
   `eslint.config.mjs`.
-- The `create-next-app` 16.4.6 template turns on `cacheComponents` and
+- The `create-next-app` 16.5.3 template turns on `cacheComponents` and
   `partialPrefetching`. They are off here to keep the starter's configuration.
+- `overrides` in `package.json` lets three ESLint plugins use ESLint 10. They
+  work with it, but don't list it as supported yet, so `npm install` would warn.
 
 ### Known limitations
 
