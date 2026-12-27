@@ -62,6 +62,8 @@ concept notes, and study questions.
 2. [Onwards Foodies](projects/onwards-foodies/README.md): a practice app for a
    community that shares meals and recipes, with SQLite, streaming, Server
    Actions and forms, error pages, and static and dynamic metadata.
+3. [Next News](projects/next-news/README.md): a news site that explores routing
+   and page rendering in depth. In progress.
 
 ## Type-checking and running
 
