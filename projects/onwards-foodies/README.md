@@ -31,14 +31,15 @@ decisions.
 7. **★** [`lib/meals.ts`](lib/meals.ts): typed database queries, and saving a
    meal with its image.
 8. **★** [`app/meals/page.tsx`](app/meals/page.tsx): loading meals on the server
-   inside `<Suspense>`.
+   inside `<Suspense>`, with static metadata.
 9. [`components/meals/meals-grid.tsx`](components/meals/meals-grid.tsx) and
    [`components/meals/meal-item.tsx`](components/meals/meal-item.tsx): the meal
    list and its cards.
 10. [`app/meals/loading-out.tsx`](app/meals/loading-out.tsx): the earlier
     `loading.tsx` version, turned off by its name.
 11. **★** [`app/meals/[mealSlug]/page.tsx`](app/meals/%5BmealSlug%5D/page.tsx):
-    a dynamic route that loads one meal by its slug.
+    a dynamic route that loads one meal by its slug and uses it for the page's
+    metadata.
 12. [`app/meals/error.tsx`](app/meals/error.tsx),
     [`app/meals/not-found.tsx`](app/meals/not-found.tsx), and
     [`app/not-found.tsx`](app/not-found.tsx): error and 404 pages.
@@ -69,6 +70,18 @@ decisions.
   found" and other unknown URLs show the general page.
 - `error.tsx` must be a Client Component, because React error boundaries run in
   the browser.
+
+### Metadata
+
+- A page's `metadata` replaces the fields it shares with the root layout. Pages
+  without their own, such as `/community`, keep the layout's title and
+  description.
+- `/meals` exports a fixed `metadata` object. The details page uses
+  `generateMetadata()`, because its title and description come from the meal.
+- `generateMetadata()` receives the same props as the page, so it must also
+  `await` `params`.
+- Both exports only work in Server Components. `/meals/share` is a Client
+  Component, so it can't export its own metadata.
 
 ### Data and types
 
@@ -135,6 +148,8 @@ decisions.
 8. What would need to change to run this app on a serverless host?
 9. Why does `shareMeal()` check the fields when the inputs are already
    `required`?
+10. Why does the details page use `generateMetadata()` when `/meals` uses a
+    `metadata` object? How could `/meals/share` get its own title?
 
 ## Running the app
 

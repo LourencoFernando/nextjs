@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
@@ -6,6 +7,22 @@ import classes from "./page.module.css";
 
 // PageProps is a global type that Next.js generates from the folder names, so
 // renaming [mealSlug] turns params.mealSlug into a type error.
+export async function generateMetadata({
+  params,
+}: PageProps<"/meals/[mealSlug]">): Promise<Metadata> {
+  const { mealSlug } = await params;
+  const meal = getMeal(mealSlug);
+
+  if (!meal) {
+    notFound();
+  }
+
+  return {
+    title: meal.title,
+    description: meal.summary,
+  };
+}
+
 export default async function MealDetailsPage({
   params,
 }: PageProps<"/meals/[mealSlug]">) {
@@ -56,4 +73,7 @@ export default async function MealDetailsPage({
  *   generateStaticParams would prerender known meals for faster responses.
  * - notFound() returns a 404 and shows the nearest not-found.tsx. Use it for
  *   missing data, and let real failures reach error.tsx.
+ * - Use generateMetadata when the title depends on the data, and a static
+ *   metadata object otherwise. It runs separately from the page, so getMeal()
+ *   queries twice; with a slower source, share one result with React's cache().
  */
