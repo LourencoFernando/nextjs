@@ -42,3 +42,8 @@ next-env.d.ts
 
 # The root .gitignore allows this example file; keep it allowed here too.
 !.env.example
+
+# local SQLite database (backend/app.js creates it again on start)
+*.db
+*.db-wal
+*.db-shm
